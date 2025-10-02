@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Leaf Restaurant - About</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <button class="login-btn" id="auth-btn" onclick="handleAuth()">Login</button>
+            <div class="user-menu" id="user-menu" style="display: none;">
+                <span id="user-name"></span>
+                <div class="dropdown">
+                    <button class="dropdown-btn">▼</button>
+                    <div class="dropdown-content">
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="orders.html">My Orders</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-number">03</div>
+        
+        <div class="about-hero">
+            <div class="about-text">
+                <h1>About Us</h1>
+                <p>Green Leaf Restaurant specializes in authentic dishes crafted with rich spices and traditional recipes. Customers can enjoy a wide variety of flavorful options and delicious starters, freshly prepared and served hot on the premises.</p>
+            </div>
+            <div class="about-visual">
+                <div class="decorative-circles">
+                    <div class="circle large"></div>
+                    <div class="circle medium"></div>
+                    <div class="circle small"></div>
+                    <div class="circle tiny"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connect-section">
+            <h2>Connect with Us</h2>
+            <p>Join us and create memorable dining experiences.</p>
+            <button class="contact-btn" onclick="location.href='contact.html'">Contact Us</button>
+        </div>
+
+        <div class="why-choose">
+            <div class="restaurant-image">
+                <div class="restaurant-sign">
+                    <h3>GREEN LEAF</h3>
+                    <p>RESTAURANT</p>
+                </div>
+            </div>
+            <div class="why-choose-text">
+                <h2>Why <span class="highlight">Choose</span> Us?</h2>
+                <p>Founded with a passion for culinary excellence, Green Leaf Restaurant's journey began in the heart of Coimbatore. We combine traditional recipes with modern culinary techniques to create unforgettable dining experiences.</p>
+            </div>
+        </div>
+
+        <div class="strength-section">
+            <div class="strength-content">
+                <div class="strength-text">
+                    <h2>Our <span class="highlight">Strength</span></h2>
+                    <p>Over the years, we have evolved into a haven for food enthusiasts, celebrated for our artful mastery and dedication to redefining gastronomy with fresh, flavorful, and wholesome dishes made from locally sourced ingredients.</p>
+                </div>
+                <div class="strength-images">
+                    <div class="strength-image">
+                        <div class="food-photo">🍽️</div>
+                    </div>
+                    <div class="strength-image">
+                        <div class="food-photo">🥘</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-details">
+            <div class="detail-section">
+                <h3>Our Story</h3>
+                <p>Green Leaf Restaurant was born from a simple dream - to bring authentic flavors and traditional recipes to food lovers in Coimbatore. What started as a small family venture has grown into a beloved dining destination, known for our commitment to quality and authentic taste.</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Our Mission</h3>
+                <p>To serve delicious, authentic dishes crafted with love and the finest ingredients, creating memorable dining experiences for our guests while preserving traditional culinary heritage and promoting sustainable practices.</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Our Values</h3>
+                <ul>
+                    <li><strong>Quality:</strong> We use only the freshest ingredients and traditional cooking methods</li>
+                    <li><strong>Authenticity:</strong> Every dish reflects genuine flavors and traditional recipes</li>
+                    <li><strong>Service:</strong> We believe in creating warm, welcoming experiences for all our guests</li>
+                    <li><strong>Community:</strong> We're proud to be part of the Coimbatore dining community</li>
+                    <li><strong>Sustainability:</strong> We source locally and practice eco-friendly operations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">👨🍳</div>
+                    <h4>Chef Rajesh Kumar</h4>
+                    <p>Head Chef & Founder</p>
+                    <p class="member-bio">15+ years of culinary expertise in traditional cuisine</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👩🍳</div>
+                    <h4>Chef Priya Sharma</h4>
+                    <p>Sous Chef</p>
+                    <p class="member-bio">Specialist in modern cooking techniques</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👨💼</div>
+                    <h4>Arjun Patel</h4>
+                    <p>Restaurant Manager</p>
+                    <p class="member-bio">Ensuring exceptional guest experiences</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👩💼</div>
+                    <h4>Meera Nair</h4>
+                    <p>Customer Relations</p>
+                    <p class="member-bio">Dedicated to guest satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <p class="switch-form">Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register-modal')">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Phone</label>
+                    <input type="tel" id="register-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-address">Address</label>
+                    <textarea id="register-address" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+                <p class="switch-form">Already have an account? <a href="#" onclick="switchToLogin()">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Green Leaf Restaurant</h3>
+                <p>Address: 123, Sathy Rd, Saravanampatti, Coimbatore, Tamil Nadu 641035</p>
+                <p>Hours: Open - Closes 10:30 pm</p>
+                <p>Phone: 97000 52377</p>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="booking.html">Reservations</a>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="menu.html">Popular Items</a>
+                <a href="menu.html">Special Dishes</a>
+                <a href="menu.html">Categories</a>
+                <a href="menu.html">Special Offers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Green Leaf Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

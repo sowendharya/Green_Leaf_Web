@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Leaf Restaurant - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <button class="login-btn" id="auth-btn" onclick="handleAuth()">Login</button>
+            <div class="user-menu" id="user-menu" style="display: none;">
+                <span id="user-name"></span>
+                <div class="dropdown">
+                    <button class="dropdown-btn">▼</button>
+                    <div class="dropdown-content">
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="orders.html">My Orders</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="page-number">01</div>
+        
+        <section class="hero-section">
+            <div class="hero-left">
+                <h1 class="restaurant-title">
+                    GREEN <span class="restaurant-logo"></span> LEAF<br>
+                    RESTAURANT
+                </h1>
+                <p class="tagline">Crafted with Love, Served with Soul</p>
+            </div>
+            <div class="hero-right">
+                <div class="food-image" onclick="animateFood(this)"></div>
+                <div class="food-image" onclick="animateFood(this)"></div>
+                <div class="food-image" onclick="animateFood(this)"></div>
+                <div class="food-image" onclick="animateFood(this)"></div>
+                <div class="food-image" onclick="animateFood(this)"></div>
+            </div>
+        </section>
+
+        <section class="description-box">
+            <div class="rating">
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+                <span>4.9 Rating</span>
+            </div>
+            <p>A restaurant that specializes in aromatic dishes crafted with rich colors and traditional recipes. Customers can enjoy a wide variety of flavorful delicacies and dishes from vegan options, freshly prepared and served hot on the premises.</p>
+        </section>
+
+        <h2 class="section-title">How it Works</h2>
+
+        <section class="process-container">
+            <div class="process-step" onclick="window.location.href='menu.html'" style="cursor: pointer;">
+                <div class="process-icon">🍽️</div>
+                <h3>Select Your Category & Food</h3>
+                <p>Browse through a variety of food categories and explore delicious dishes tailored to your taste. From spicy classics to sweet, tempting flavors, pick your favorites with ease.</p>
+                <div class="chef-illustration">👨🍳</div>
+            </div>
+
+            <div class="process-step" onclick="window.location.href='orders.html'" style="cursor: pointer;">
+                <div class="process-icon">📋</div>
+                <h3>Place Your Order</h3>
+                <p>Your order has been successfully placed. Our team is preparing it with care and attention. You'll receive a text confirmation number. We'll call you when it's ready!</p>
+                <div class="chef-illustration">🛵</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <p class="switch-form">Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register-modal')">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Phone</label>
+                    <input type="tel" id="register-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-address">Address</label>
+                    <textarea id="register-address" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+                <p class="switch-form">Already have an account? <a href="#" onclick="switchToLogin()">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Green Leaf Restaurant</h3>
+                <p>Address: 123, Sathy Rd, Saravanampatti, Coimbatore, Tamil Nadu 641035</p>
+                <p>Hours: Open - Closes 10:30 pm</p>
+                <p>Phone: 97000 52377</p>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="booking.html">Reservations</a>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="menu.html">Popular Items</a>
+                <a href="menu.html">Special Dishes</a>
+                <a href="menu.html">Categories</a>
+                <a href="menu.html">Special Offers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Green Leaf Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
